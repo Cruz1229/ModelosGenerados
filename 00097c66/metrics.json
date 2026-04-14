@@ -1,0 +1,97 @@
+{
+  "image_id": "00097c66",
+  "image_path": "dataset\\images\\00097c66.png",
+  "artery_mask_path": "dataset\\artery\\00097c66.png",
+  "vein_mask_path": "dataset\\veins\\00097c66.png",
+  "optic_disc_source": "disc_segmenter",
+  "od_center": [
+    267.0,
+    483.0
+  ],
+  "od_radius_px": 83.0,
+  "px_to_um": 10.843373493975903,
+  "optic_disc_diameter_um_ref": 1800.0,
+  "fov_center": [
+    267.0,
+    483.0
+  ],
+  "fov_radius_px": 787.6791870117188,
+  "fov_source": {
+    "center": "optic_disc",
+    "radius": "vessel_extent_from_optic_disc"
+  },
+  "front_coverage_deg": 120.0,
+  "back_color": "#1E1E1E",
+  "crae_px": 12.801886552591526,
+  "crve_px": 12.851350411986687,
+  "crae_um": 138.8156373172575,
+  "crve_um": 139.35199241913276,
+  "avr": 0.9961510769055815,
+  "equivalent_source": {
+    "artery": "pvbm_cre",
+    "vein": "pvbm_cre"
+  },
+  "quality_flags": {
+    "artery": "OK",
+    "vein": "OK"
+  },
+  "counts": {
+    "artery_segments": 63,
+    "vein_segments": 58,
+    "artery_pvbm_segments": 11,
+    "vein_pvbm_segments": 9,
+    "overlap_segments": 27,
+    "artery_selected_for_equivalent": 6,
+    "vein_selected_for_equivalent": 6,
+    "artery_endpoints": 53,
+    "vein_endpoints": 60,
+    "artery_bifurcations": 85,
+    "vein_bifurcations": 77
+  },
+  "topology_counts": {
+    "artery_endpoints": 53,
+    "vein_endpoints": 60,
+    "artery_bifurcations": 85,
+    "vein_bifurcations": 77,
+    "total_endpoints": 113,
+    "total_bifurcations": 162
+  },
+  "tortuosity_global": {
+    "artery": {
+      "tau_arc_chord_weighted": 1.0912784473936845,
+      "tau_curv_mean_abs_weighted": 0.30904476509697093
+    },
+    "vein": {
+      "tau_arc_chord_weighted": 1.099174621516518,
+      "tau_curv_mean_abs_weighted": 0.33352711487903836
+    }
+  },
+  "pipeline_config": {
+    "min_component_area": 32,
+    "morph_kernel_size": 3,
+    "morph_iterations": 1,
+    "min_branch_points": 10,
+    "tube_min_radius_px": 0.8,
+    "centerline_resample_step_px": 1.0,
+    "centerline_smoothing_iters": 2,
+    "radius_smoothing_window": 5,
+    "av_depth_separation": 0.012,
+    "retina_radius": 1.0,
+    "retina_inner_scale": 0.965,
+    "front_coverage_deg": 120.0,
+    "eye_model": "anatomic_globe_interactive"
+  },
+  "render": {
+    "status": "ok",
+    "static_image_path": "outputs_render\\00097c66\\render\\00097c66_3d.png",
+    "frames_dir": "outputs_render\\00097c66\\render\\frames_20260414_114512",
+    "frames": 180,
+    "fps": 60,
+    "interactive_gltf_path": "outputs_render\\00097c66\\render\\00097c66_interactive_20260414_114512.gltf",
+    "interactive_gltf_status": "ok",
+    "interactive_html_path": "outputs_render\\00097c66\\render\\00097c66_interactive_20260414_114512.html",
+    "interactive_html_status": "ok",
+    "video_path": "outputs_render\\00097c66\\render\\00097c66_orbit_20260414_114512.mp4",
+    "video_status": "ok"
+  }
+}

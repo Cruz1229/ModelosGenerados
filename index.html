@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modelos 3D</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --white: #ffffff;
+        --white-soft: #fff8f5;
+        --white-warm: #f4e7e2;
+        --white-line: #ead6cf;
+        --base-950: #120706;
+        --base-900: #1b0b08;
+        --base-850: #25100c;
+        --base-800: #351610;
+        --base-700: #542116;
+        --base-600: #7c2d1a;
+        --base-500: #a9391e;
+        --base-400: #c24f30;
+        --base-300: #d97a61;
+        --base-200: #e8aa98;
+        --base-100: #fff1eb;
+        --bg: var(--white-soft);
+        --bg-soft: var(--white-warm);
+        --panel: var(--white);
+        --panel-strong: var(--white);
+        --line: var(--white-line);
+        --line-strong: var(--base-300);
+        --text: var(--base-900);
+        --text-dark: var(--base-900);
+        --muted: var(--base-700);
+        --accent: var(--base-500);
+        --accent-strong: var(--base-400);
+        --accent-soft: var(--white-warm);
+        --accent-soft-strong: var(--base-400);
+        --shadow: 0 18px 36px #ead6cf;
+        --radius: 24px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        height: 100%;
+        min-height: 100%;
+        background: var(--bg);
+      }
+
+      body {
+        margin: 0;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh;
+        overflow: hidden;
+        font-family: Bahnschrift, "Segoe UI Variable", "Trebuchet MS", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        width: min(1600px, calc(100vw - 32px));
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        margin: 0 auto;
+        padding: 24px 0 32px;
+        overflow: hidden;
+      }
+
+      .hero {
+        display: grid;
+        gap: 18px;
+        padding: 28px;
+        background: var(--panel-strong);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        /* box-shadow: var(--shadow); */
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.8rem);
+        line-height: 0.96;
+        letter-spacing: -0.03em;
+        padding: 0;
+      }
+
+      .hero-copy {
+        max-width: 860px;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.55;
+      }
+
+      .hero-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .search {
+        flex: 1 1 320px;
+        min-width: 240px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 14px 18px;
+        background: var(--white);
+        color: var(--text-dark);
+        font: inherit;
+      }
+
+      .search::placeholder {
+        color: #8f6257;
+      }
+
+      .search:focus {
+        outline: 2px solid var(--accent-strong);
+        outline-offset: 2px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--text-dark);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(330px, 460px) minmax(0, 1fr);
+        height: 100%;
+        min-height: 0;
+        gap: 18px;
+        margin-top: 18px;
+        overflow: hidden;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        /* box-shadow: var(--shadow); */
+      }
+
+      .catalog {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 12px;
+        min-height: 0;
+        height: 100%;
+        padding: 18px;
+        align-content: start;
+        overflow: hidden;
+      }
+
+      .catalog-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+      }
+
+      .catalog-header h2,
+      .viewer-top h2 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .catalog-header span,
+      .viewer-note {
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .results {
+        display: grid;
+        gap: 12px;
+        min-height: 0;
+        overflow: auto;
+        padding-right: 4px;
+      }
+
+      .results::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      .results::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: #dcbdb3;
+      }
+
+      .card {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 14px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 12px;
+        background: var(--panel-strong);
+        color: inherit;
+        cursor: pointer;
+        text-align: left;
+        transition:
+          transform 0.18s ease,
+          border-color 0.18s ease,
+          background 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--line-strong);
+      }
+
+      .card.is-active {
+        border-color: var(--accent-strong);
+        background: var(--accent-soft);
+        box-shadow: 0 14px 28px #ead6cf;
+      }
+
+      .thumb {
+        position: relative;
+        overflow: hidden;
+        min-height: 112px;
+        border-radius: 16px;
+        border: 1px solid var(--white-line);
+        background: var(--white-soft);
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .thumb::after {
+        content: "3D";
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: var(--white);
+        border: 1px solid var(--white);
+        color: var(--text-dark);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+      }
+
+      .thumb.is-fallback {
+        display: grid;
+        place-items: center;
+        color: var(--text-dark);
+        font-size: 0.84rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .thumb.is-fallback::before {
+        content: "Miniatura";
+      }
+
+      .card-body {
+        /* display: grid;
+        gap: 8px;
+        min-width: 0; */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        word-break: break-word;
+        width: fit-content;
+        height: fit-content;
+      }
+
+      .card-subtitle {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 0 11px;
+        border-radius: 999px;
+        background: var(--white-soft);
+        border: 1px solid var(--white-line);
+        color: var(--text-dark);
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .chip--accent {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--white);
+      }
+
+      .chip--neutral {
+        color: var(--muted);
+      }
+
+      .viewer {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 14px;
+        min-height: 0;
+        height: 100%;
+        padding: 18px;
+        overflow: hidden;
+      }
+
+      .viewer-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .viewer-head {
+        display: grid;
+        gap: 8px;
+      }
+
+      .viewer-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--text-dark);
+        text-decoration: none;
+        transition: border-color 0.18s ease, background 0.18s ease;
+      }
+
+      .action:hover {
+        border-color: var(--line-strong);
+        background: var(--white-soft);
+      }
+
+      .action--primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--white);
+      }
+
+      .viewer-shell {
+        position: relative;
+        overflow: hidden;
+        min-height: 0;
+        height: 100%;
+        border-radius: 22px;
+        border: 1px solid var(--line);
+        background: var(--white);
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        border: 0;
+        display: block;
+        background: var(--white);
+      }
+
+      .empty {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .empty strong {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--text-dark);
+        font-size: 1.08rem;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 1fr;
+          grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .shell {
+          width: min(100vw - 16px, 1600px);
+          padding: 8px 0;
+        }
+
+        .hero,
+        .catalog,
+        .viewer {
+          padding: 16px;
+        }
+
+        .card {
+          grid-template-columns: 88px minmax(0, 1fr);
+        }
+
+        .viewer-top {
+          flex-direction: column;
+        }
+
+        .viewer-actions {
+          justify-content: flex-start;
+        }
+
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <!-- <p class="eyebrow">Output Browser</p> -->
+        <div>
+          <h2>Modelos 3D</h1>
+        </div>
+        <div class="hero-tools">
+          <input id="search" class="search" type="search" placeholder="Buscar por ID o nombre del caso..." />
+          <div id="result-pill" class="pill">30 modelos detectados</div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <aside class="catalog panel">
+          <div class="catalog-header">
+            <h2>Casos disponibles</h2>
+            <span id="catalog-summary">30 resultados</span>
+          </div>
+          <div id="results" class="results"></div>
+        </aside>
+
+        <section class="viewer panel">
+          <div class="viewer-top">
+            <div class="viewer-head">
+              <p class="eyebrow">Visor activo</p>
+              <h2 id="viewer-title">Selecciona un modelo</h2>
+              <div id="viewer-meta" class="chips"></div>
+              <!-- <div class="viewer-note">
+                Si el visor embebido no se muestra por restricciones del navegador, usa "Abrir visor".
+              </div> -->
+            </div>
+            <div class="viewer-actions">
+              <a id="open-link" class="action action--primary hidden" href="#" target="_blank" rel="noopener">Abrir visor</a>
+              <!-- <a id="video-link" class="action hidden" href="#" target="_blank" rel="noopener">Abrir video orbital</a> -->
+            </div>
+          </div>
+
+          <div class="viewer-shell">
+            <iframe id="viewer-frame" title="Visor 3D"></iframe>
+            <div id="empty-state" class="empty">
+              <div>
+                <strong>Selecciona un caso del catalogo</strong>
+                El visor 3D se cargara aqui.
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      const models = [
+        { model: "00097c66", html: "00097c66/render/00097c66_interactive_20260414_114512.html", png: "00097c66/render/00097c66_3d.png", mp4: "00097c66/render/00097c66_orbit_20260414_114512.mp4", avr: 0.9961510769055816, arteryQuality: "OK", veinQuality: "OK", arterySegments: 63, veinSegments: 58 },
+        { model: "00098b97", html: "00098b97/render/00098b97_interactive_20260414_114547.html", png: "00098b97/render/00098b97_3d.png", mp4: "00098b97/render/00098b97_orbit_20260414_114547.mp4", avr: 1.048163704194064, arteryQuality: "OK", veinQuality: "OK", arterySegments: 54, veinSegments: 37 },
+        { model: "0009ab2e", html: "0009ab2e/render/0009ab2e_interactive_20260414_114616.html", png: "0009ab2e/render/0009ab2e_3d.png", mp4: "0009ab2e/render/0009ab2e_orbit_20260414_114616.mp4", avr: 1.1850419899826403, arteryQuality: "OK", veinQuality: "OK", arterySegments: 74, veinSegments: 54 },
+        { model: "0009ab76", html: "0009ab76/render/0009ab76_interactive_20260414_114647.html", png: "0009ab76/render/0009ab76_3d.png", mp4: "0009ab76/render/0009ab76_orbit_20260414_114647.mp4", avr: 0.9899908376919072, arteryQuality: "OK", veinQuality: "OK", arterySegments: 63, veinSegments: 57 },
+        { model: "0009aef5", html: "0009aef5/render/0009aef5_interactive_20260414_114716.html", png: "0009aef5/render/0009aef5_3d.png", mp4: "0009aef5/render/0009aef5_orbit_20260414_114716.mp4", avr: 1.470627959853015, arteryQuality: "OK", veinQuality: "OK", arterySegments: 65, veinSegments: 50 },
+        { model: "0009b68d", html: "0009b68d/render/0009b68d_interactive_20260414_114813.html", png: "0009b68d/render/0009b68d_3d.png", mp4: "0009b68d/render/0009b68d_orbit_20260414_114813.mp4", avr: 0.8902477666308934, arteryQuality: "OK", veinQuality: "OK", arterySegments: 69, veinSegments: 57 },
+        { model: "4496_left", html: "4496_left/render/4496_left_interactive_20260414_114907.html", png: "4496_left/render/4496_left_3d.png", mp4: "4496_left/render/4496_left_orbit_20260414_114907.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 64, veinSegments: 33 },
+        { model: "4637_left", html: "4637_left/render/4637_left_interactive_20260414_115018.html", png: "4637_left/render/4637_left_3d.png", mp4: "4637_left/render/4637_left_orbit_20260414_115018.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 88, veinSegments: 71 },
+        { model: "4637_right", html: "4637_right/render/4637_right_interactive_20260414_115124.html", png: "4637_right/render/4637_right_3d.png", mp4: "4637_right/render/4637_right_orbit_20260414_115124.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 100, veinSegments: 66 },
+        { model: "4641_left", html: "4641_left/render/4641_left_interactive_20260414_115201.html", png: "4641_left/render/4641_left_3d.png", mp4: "4641_left/render/4641_left_orbit_20260414_115201.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 99, veinSegments: 69 },
+        { model: "Hypertensive Retinopathy11_right_0_6587", html: "Hypertensive Retinopathy11_right_0_6587/render/Hypertensive Retinopathy11_right_0_6587_interactive_20260414_115308.html", png: "Hypertensive Retinopathy11_right_0_6587/render/Hypertensive Retinopathy11_right_0_6587_3d.png", mp4: "Hypertensive Retinopathy11_right_0_6587/render/Hypertensive Retinopathy11_right_0_6587_orbit_20260414_115308.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 62, veinSegments: 32 },
+        { model: "Hypertensive Retinopathy296_left_0_347", html: "Hypertensive Retinopathy296_left_0_347/render/Hypertensive Retinopathy296_left_0_347_interactive_20260414_115408.html", png: "Hypertensive Retinopathy296_left_0_347/render/Hypertensive Retinopathy296_left_0_347_3d.png", mp4: "Hypertensive Retinopathy296_left_0_347/render/Hypertensive Retinopathy296_left_0_347_orbit_20260414_115408.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 61, veinSegments: 47 },
+        { model: "Hypertensive Retinopathy296_right_0_7405", html: "Hypertensive Retinopathy296_right_0_7405/render/Hypertensive Retinopathy296_right_0_7405_interactive_20260414_115522.html", png: "Hypertensive Retinopathy296_right_0_7405/render/Hypertensive Retinopathy296_right_0_7405_3d.png", mp4: "Hypertensive Retinopathy296_right_0_7405/render/Hypertensive Retinopathy296_right_0_7405_orbit_20260414_115522.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 47, veinSegments: 40 },
+        { model: "IM000004", html: "IM000004/render/IM000004_interactive_20260414_115654.html", png: "IM000004/render/IM000004_3d.png", mp4: "IM000004/render/IM000004_orbit_20260414_115654.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 58, veinSegments: 51 },
+        { model: "IM000189", html: "IM000189/render/IM000189_interactive_20260414_115827.html", png: "IM000189/render/IM000189_3d.png", mp4: "IM000189/render/IM000189_orbit_20260414_115827.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 58, veinSegments: 55 },
+        { model: "IM000390", html: "IM000390/render/IM000390_interactive_20260414_120016.html", png: "IM000390/render/IM000390_3d.png", mp4: "IM000390/render/IM000390_orbit_20260414_120016.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 65, veinSegments: 49 },
+        { model: "IM000678", html: "IM000678/render/IM000678_interactive_20260414_120151.html", png: "IM000678/render/IM000678_3d.png", mp4: "IM000678/render/IM000678_orbit_20260414_120151.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 43, veinSegments: 32 },
+        { model: "IM000679", html: "IM000679/render/IM000679_interactive_20260414_120334.html", png: "IM000679/render/IM000679_3d.png", mp4: "IM000679/render/IM000679_orbit_20260414_120334.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 54, veinSegments: 34 },
+        { model: "IM001031", html: "IM001031/render/IM001031_interactive_20260414_120515.html", png: "IM001031/render/IM001031_3d.png", mp4: "IM001031/render/IM001031_orbit_20260414_120515.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 30, veinSegments: 30 },
+        { model: "IM001032", html: "IM001032/render/IM001032_interactive_20260414_120617.html", png: "IM001032/render/IM001032_3d.png", mp4: "IM001032/render/IM001032_orbit_20260414_120617.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 30, veinSegments: 30 },
+        { model: "IM001069", html: "IM001069/render/IM001069_interactive_20260414_120715.html", png: "IM001069/render/IM001069_3d.png", mp4: "IM001069/render/IM001069_orbit_20260414_120715.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 42, veinSegments: 22 },
+        { model: "IM001096", html: "IM001096/render/IM001096_interactive_20260414_120828.html", png: "IM001096/render/IM001096_3d.png", mp4: "IM001096/render/IM001096_orbit_20260414_120828.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 53, veinSegments: 36 },
+        { model: "IM001686", html: "IM001686/render/IM001686_interactive_20260414_120945.html", png: "IM001686/render/IM001686_3d.png", mp4: "IM001686/render/IM001686_orbit_20260414_120945.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 37, veinSegments: 39 },
+        { model: "IM001859", html: "IM001859/render/IM001859_interactive_20260414_121049.html", png: "IM001859/render/IM001859_3d.png", mp4: "IM001859/render/IM001859_orbit_20260414_121049.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 47, veinSegments: 35 },
+        { model: "IM002348", html: "IM002348/render/IM002348_interactive_20260414_121149.html", png: "IM002348/render/IM002348_3d.png", mp4: "IM002348/render/IM002348_orbit_20260414_121149.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 53, veinSegments: 48 },
+        { model: "IM002350", html: "IM002350/render/IM002350_interactive_20260414_121253.html", png: "IM002350/render/IM002350_3d.png", mp4: "IM002350/render/IM002350_orbit_20260414_121253.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 43, veinSegments: 40 },
+        { model: "IM003631", html: "IM003631/render/IM003631_interactive_20260414_121424.html", png: "IM003631/render/IM003631_3d.png", mp4: "IM003631/render/IM003631_orbit_20260414_121424.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 61, veinSegments: 43 },
+        { model: "IM004515", html: "IM004515/render/IM004515_interactive_20260414_121535.html", png: "IM004515/render/IM004515_3d.png", mp4: "IM004515/render/IM004515_orbit_20260414_121535.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 58, veinSegments: 48 },
+        { model: "IM005488", html: "IM005488/render/IM005488_interactive_20260414_121653.html", png: "IM005488/render/IM005488_3d.png", mp4: "IM005488/render/IM005488_orbit_20260414_121653.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 97, veinSegments: 62 },
+        { model: "IM006037", html: "IM006037/render/IM006037_interactive_20260414_121829.html", png: "IM006037/render/IM006037_3d.png", mp4: "IM006037/render/IM006037_orbit_20260414_121829.mp4", avr: null, arteryQuality: "OK", veinQuality: "OK", arterySegments: 37, veinSegments: 44 }
+      ];
+
+      const searchInput = document.getElementById("search");
+      const resultsNode = document.getElementById("results");
+      const catalogSummary = document.getElementById("catalog-summary");
+      const resultPill = document.getElementById("result-pill");
+      const viewerTitle = document.getElementById("viewer-title");
+      const viewerMeta = document.getElementById("viewer-meta");
+      const viewerFrame = document.getElementById("viewer-frame");
+      const emptyState = document.getElementById("empty-state");
+      const openLink = document.getElementById("open-link");
+      const videoLink = document.getElementById("video-link");
+
+      const modelMap = new Map(models.map((model) => [model.model, model]));
+      let currentModelId = "";
+
+      function formatAvr(value) {
+        return typeof value === "number" ? value.toFixed(3) : "N/D";
+      }
+
+      function buildChip(text, tone) {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        if (tone) {
+          chip.classList.add(tone);
+        }
+        chip.textContent = text;
+        return chip;
+      }
+
+      function updateViewer(model) {
+        currentModelId = model.model;
+
+        viewerTitle.textContent = model.model;
+        /* viewerMeta.replaceChildren(
+          buildChip(`Arterias ${model.arterySegments}`, "chip--accent"),
+          buildChip(`Venas ${model.veinSegments}`),
+          buildChip(`AVR ${formatAvr(model.avr)}`),
+          buildChip(`Calidad A ${model.arteryQuality}`),
+          buildChip(`Calidad V ${model.veinQuality}`)
+        ); */
+
+        const encodedHtml = encodeURI(model.html);
+        viewerFrame.src = encodedHtml;
+        emptyState.classList.add("hidden");
+
+        openLink.href = encodedHtml;
+        openLink.classList.remove("hidden");
+
+        if (model.mp4) {
+          videoLink.href = encodeURI(model.mp4);
+          videoLink.classList.remove("hidden");
+        } else {
+          videoLink.classList.add("hidden");
+          videoLink.removeAttribute("href");
+        }
+
+        for (const card of resultsNode.querySelectorAll(".card")) {
+          card.classList.toggle("is-active", card.dataset.model === currentModelId);
+        }
+
+        const nextHash = `#${encodeURIComponent(model.model)}`;
+        if (window.location.hash !== nextHash) {
+          try {
+            history.replaceState(null, "", nextHash);
+          } catch (error) {
+            window.location.hash = encodeURIComponent(model.model);
+          }
+        }
+      }
+
+      function createCard(model) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        card.dataset.model = model.model;
+
+        const thumb = document.createElement("div");
+        thumb.className = "thumb";
+
+        if (model.png) {
+          const img = document.createElement("img");
+          img.loading = "lazy";
+          img.alt = `Miniatura del modelo ${model.model}`;
+          img.src = encodeURI(model.png);
+          img.addEventListener("error", () => {
+            img.remove();
+            thumb.classList.add("is-fallback");
+          });
+          thumb.appendChild(img);
+        } else {
+          thumb.classList.add("is-fallback");
+        }
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = model.model;
+
+        const subtitle = document.createElement("div");
+        subtitle.className = "card-subtitle";
+        subtitle.textContent = `Arterias ${model.arterySegments} | Venas ${model.veinSegments}`;
+
+        const chips = document.createElement("div");
+        chips.className = "chips";
+        /* chips.append(
+          buildChip(`AVR ${formatAvr(model.avr)}`, model.avr !== null ? "chip--accent" : "chip--neutral"),
+          buildChip(`A ${model.arteryQuality}`),
+          buildChip(`V ${model.veinQuality}`)
+        ); */
+
+        // body.append(title, subtitle, chips);
+        body.append(title);
+        card.append(thumb, body);
+
+        card.addEventListener("click", () => updateViewer(model));
+        return card;
+      }
+
+      function renderList() {
+        const term = searchInput.value.trim().toLowerCase();
+        const filtered = models.filter((model) => model.model.toLowerCase().includes(term));
+
+        resultsNode.replaceChildren();
+        filtered.forEach((model) => {
+          resultsNode.appendChild(createCard(model));
+        });
+
+        catalogSummary.textContent = `${filtered.length} resultados`;
+        resultPill.textContent = `${filtered.length} modelo${filtered.length === 1 ? "" : "s"} visibles`;
+
+        if (!filtered.length) {
+          const emptyCard = document.createElement("div");
+          emptyCard.className = "card";
+          emptyCard.style.cursor = "default";
+          emptyCard.innerHTML = "<div class=\"thumb is-fallback\"></div><div class=\"card-body\"><h3 class=\"card-title\">Sin coincidencias</h3><div class=\"card-subtitle\">Prueba con otro termino de busqueda.</div></div>";
+          resultsNode.appendChild(emptyCard);
+          return;
+        }
+
+        const activeVisible = filtered.some((model) => model.model === currentModelId);
+        if (!activeVisible) {
+          updateViewer(filtered[0]);
+        } else {
+          for (const card of resultsNode.querySelectorAll(".card")) {
+            card.classList.toggle("is-active", card.dataset.model === currentModelId);
+          }
+        }
+      }
+
+      searchInput.addEventListener("input", renderList);
+
+      const hashModel = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (hashModel && modelMap.has(hashModel)) {
+        currentModelId = hashModel;
+      } else {
+        currentModelId = models[0].model;
+      }
+
+      renderList();
+      updateViewer(modelMap.get(currentModelId));
+    </script>
+  </body>
+</html>
